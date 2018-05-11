@@ -1,0 +1,63 @@
+First pass for issue 1045
+
+# Prefabs and you
+
+Prefabs are the Unity way of creating templates of objects that will re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
+To create a prefab, create an empty GameObject in your scene, name the object, attach whatever components the prefab should have to the object and drag it into the asset view, as demonstrated here.
+
+![Prefab](https://imgur.com/a/mgz5XBp)
+
+You will see that the name of the object in your scene turns blue, indicating that the object is now a prefab.
+
+You can now either drag your prefab into the scene in order to instantiate more copies of it, or you can use the method Instantiate(original) from a script, 
+where original is a reference to the prefab you just created.
+
+# A note about changing a prefab
+Instanced prefabs will be independent. This means that if you make any changes to a prefab, no other prefab will be changed.
+However, you might want to apply a change to all prefabs in your scene. 
+The inspector will show an additional three buttons at the top of the inspector when you inspect a prefab: select, revert and apply.
+Select will select the prefab asset in your assets.
+Revert will revert any changes to that of the prefab in your assets.
+Apply will apply any changes to that prefab to all prefabs of the same type.
+
+Any changes made to the asset prefab will also apply to all prefabs instantiated from it.
+
+References:
+https://docs.unity3d.com/Manual/Prefabs.html
+https://docs.unity3d.com/Manual/InstantiatingPrefabs.html
+https://unity3d.com/learn/tutorials/topics/interface-essentials/prefabs-concept-usage
+
+# Network Identity
+The Network Identity component is an essential component for working with Unity Networking (UNet).
+It ensures that the GameObject has a unique identity (called NetworkInstanceId) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
+The Network Identity component only has two properties: Server Only and Local Player Authority.
+Server Only means that the object is only spawned on the server.
+Local Player Authority gives authoritative network control to the player, which means leaving the responsibility for the GameObject to the client instead of the server.
+
+![Network Identity](https://imgur.com/a/tn179Q7)
+
+References:
+https://docs.unity3d.com/Manual/UNet.html
+https://docs.unity3d.com/Manual/class-NetworkIdentity.html
+https://docs.unity3d.com/Manual/UNetConcepts.html
+https://docs.unity3d.com/Manual/UNetAuthority.html
+
+Items
+Items in unity station are composed of two primary components, the ItemAttributes and the CustomNetTransform component.
+
+The ItemAttributes component defines the basic characteristics of an item, and defines the following public fields:
+Cloth: See UniCloth (?)
+Clothing reference: (?)
+In hand reference Left & Right: (?)
+Item Description: A string describing the item.
+Item Name: The name of the item.
+Size: The size of the item, used when determining which sort slot the item can be slotted into (?)
+Sprite Type: An enum describing what type of sprite the item uses. Possible values are Items, Clothing and Guns. (?)
+Type: An enum describing what type of item it is.
+Network channel: Presumably derived from NetworkBehaviour(?).
+Network send interval: Attribute which is derived from NetworkBehaviour. Determines maximum update rate in seconds.
+
+![Item attributes](https://imgur.com/a/Vq8bfnt)
+
+References:
+https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
