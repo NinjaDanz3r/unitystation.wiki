@@ -32,7 +32,7 @@ References:
 # The Network Identity Component.
 The Network Identity component is an essential component for working with Unity Networking (UNet).
 
-It ensures that the GameObject has a unique identity (called NetworkInstanceId) and is synced across clients and servers, 
+It ensures that the GameObject has a unique identity (called Network Instance Id) and is synced across clients and servers, 
 and as such most GameObject used in UnityStation will need a Network Identity component.
 
 The Network Identity component only has two properties: Server Only and Local Player Authority.
@@ -69,7 +69,8 @@ The Item Attributes component defines the basic characteristics of an item, and 
 ![Item attributes](https://i.imgur.com/4LseziQ.png)
 
 ## The Custom Net Transform Component.
-The Custom Net Transform component derives from ManagedNetBehaviour which in turn derives from NetworkBehaviour.
+The Custom Net Transform component derives from `ManagedNetBehaviour` which in turn derives from `NetworkBehaviour`.
+`NetworkBehaviour` is a UNet component that in turn derives from `MonoBehaviour`.
 
 
 References:
