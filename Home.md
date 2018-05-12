@@ -92,6 +92,9 @@ References:
 # The Custom Network Manager and caching.
 The custom network manager component, as the name implies, manages the network.
 
-This means that it handles connections, syncing player data and more importantly (with regards to items) it caches all prefabs that have attached Network Identity components at game start so that each item has the same Network Instance number across all clients.
+This means that it handles connections, syncing player data and more importantly (with regards to items) it caches all prefabs that have attached Network Identity components at startup so that each item has the same Network Instance number across all clients.
 
-I does this by loading all prefabs in all **Resources** folders and then it stores the prefabs in the `SpawnPrefabs` list inherited from NetworkManager.
+It does this by calling the `SetSpawnableList()` method and loading all prefabs in all **Resources** folders and then proceeds to store the prefabs in the `SpawnPrefabs` list inherited from NetworkManager.
+
+References:
+* https://docs.unity3d.com/ScriptReference/Networking.NetworkManager.html
