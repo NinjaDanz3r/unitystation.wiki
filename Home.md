@@ -1,6 +1,6 @@
 First pass for issue 1045
 
-# Prefabs and you
+# Prefabs and you.
 
 Prefabs are the Unity way of creating templates of objects that will re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
 
@@ -12,7 +12,7 @@ You will see that the name of the object in your scene turns blue, indicating th
 
 You can now either drag your prefab into the scene in order to instantiate more copies of it, or you can use the method `Instantiate(original, ...)` from a script, where original is a reference to the prefab you just created.
 
-## A note about changing a prefab
+## A note about changing a prefab.
 Instanced prefabs will be independent. This means that if you make any changes to a prefab, no other prefab will be changed.
 
 However, you might want to apply a change to all prefabs in your scene. 
@@ -29,7 +29,7 @@ References:
 * https://docs.unity3d.com/Manual/InstantiatingPrefabs.html
 * https://unity3d.com/learn/tutorials/topics/interface-essentials/prefabs-concept-usage
 
-# The Network Identity Component
+# The Network Identity Component.
 The Network Identity component is an essential component for working with Unity Networking (UNet).
 
 It ensures that the GameObject has a unique identity (called NetworkInstanceId) and is synced across clients and servers, 
@@ -52,19 +52,23 @@ References:
 # Items
 Items in unity station are composed of two primary components, the ItemAttributes and the CustomNetTransform component.
 
-The ItemAttributes component defines the basic characteristics of an item, and defines the following public fields:
+## The Item Attributes component.
+
+The Item Attributes component defines the basic characteristics of an item, and defines the following public fields:
 * Cloth: See UniCloth (?)
 * Clothing reference: (?)
 * In hand reference Left & Right: (?)
 * Item Description: A string describing the item.
 * Item Name: The name of the item.
 * Size: The size of the item, used when determining which sort slot the item can be slotted into (?)
-* Sprite Type: An enum describing what type of sprite the item uses. Possible values are Items, Clothing and Guns. (?)
+* Sprite Type: An enum describing what type of sprite the item uses. Possible values are Items, Clothing, and Guns. (?)
 * Type: An enum describing what type of item it is.
 * Network channel: Presumably derived from NetworkBehaviour(?).
 * Network send interval: Attribute which is derived from NetworkBehaviour. Determines maximum update rate in seconds.
 
 ![Item attributes](https://i.imgur.com/4LseziQ.png)
+
+## The Custom Net Transform Component.
 
 References:
 * https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
