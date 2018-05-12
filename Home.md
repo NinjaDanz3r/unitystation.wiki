@@ -49,7 +49,7 @@ References:
 * https://docs.unity3d.com/Manual/UNetAuthority.html
 * https://docs.unity3d.com/Manual/UNetUsingHLAPI.html
 
-# Items
+# Items.
 Items in unity station are composed of three primary components, the **ItemAttributes**, the **CustomNetTransform** and the **Pick Up Trigger** component.
 
 ## The Item Attributes component.
@@ -89,7 +89,7 @@ References:
 * https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
 * https://docs.unity3d.com/ScriptReference/Networking.NetworkBehaviour.html
 
-# Pick up triggers.
+# Pick Up Trigger.
 The Pick Up Trigger component allows an item to be picked up. Contains some additional server-side functionality for predicting the success or failure of an attempt to grab the item (?).
 
 # The Custom Network Manager and caching.
@@ -101,3 +101,13 @@ It does this by calling the `SetSpawnableList()` method and loading all prefabs 
 
 References:
 * https://docs.unity3d.com/ScriptReference/Networking.NetworkManager.html
+
+# TL;DR
+This is for the people that just want to add a new item.
+
+Use the following asset workflow:
+1. Create your GameObject and name it. 
+2. Add the **Network Identity**, **Custom Net Transform**, **Item Attributes** and **Pick Up Trigger** components to it.
+3. Edit the fields to suit your needs.
+4. (?)
+5. Profit!
