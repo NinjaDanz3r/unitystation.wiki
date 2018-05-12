@@ -81,7 +81,9 @@ The component exposes the following fields:
 * Is Pushing: Enables the item to push other objects (?)
 * Predictive Pushing: Tells the server to try to predict where the item will be pushed (?)
 
-It also exposes the Network Channel and Network Send Interval variables
+It also exposes the Network Channel and Network Send Interval variables from NetworkBehaviour.
+
+![Custom net transform](https://i.imgur.com/APfCmFX.png)
 
 References:
 * https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
