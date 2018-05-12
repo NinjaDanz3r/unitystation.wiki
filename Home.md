@@ -2,7 +2,7 @@ First pass for issue 1045
 
 # Prefabs and you.
 
-Prefabs are the Unity way of creating templates of objects that will be re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
+**Prefabs** are the Unity way of creating templates of objects that will be re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
 
 To create a prefab, create an empty GameObject in your scene, name the object, attach whatever components the prefab should have to the object and drag it into the asset view, as demonstrated here.
 
@@ -30,7 +30,7 @@ References:
 * https://unity3d.com/learn/tutorials/topics/interface-essentials/prefabs-concept-usage
 
 # The Network Identity Component.
-The Network Identity component is an essential component for working with Unity Networking ([UNet](https://docs.unity3d.com/Manual/UNet.html)).
+The **Network Identity component** is an essential component for working with Unity Networking ([UNet](https://docs.unity3d.com/Manual/UNet.html)).
 
 It ensures that the GameObject has a unique identity (called the Network Instance Id) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
 
@@ -50,7 +50,7 @@ References:
 * https://docs.unity3d.com/Manual/UNetUsingHLAPI.html
 
 # Items
-Items in unity station are composed of two primary components, the ItemAttributes and the CustomNetTransform component.
+Items in unity station are composed of three primary components, the **ItemAttributes**, the **CustomNetTransform** and the **Pick Up Trigger** component.
 
 ## The Item Attributes component.
 
@@ -88,6 +88,7 @@ References:
 * https://docs.unity3d.com/ScriptReference/Networking.NetworkBehaviour.html
 
 # Pick up triggers.
+The Pick Up Trigger component allows an item to be picked up. Contains some additional server-side functionality for predicting the success or failure of an attempt to grab the item (?).
 
 # The Custom Network Manager and caching.
 The custom network manager component, as the name implies, manages the network.
