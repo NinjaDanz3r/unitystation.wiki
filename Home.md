@@ -2,7 +2,7 @@ First pass for issue 1045
 
 # Prefabs and you.
 
-Prefabs are the Unity way of creating templates of objects that will re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
+Prefabs are the Unity way of creating templates of objects that will be re-used several times in a scene or across several scenes, such as scenery, items or NPC's.
 
 To create a prefab, create an empty GameObject in your scene, name the object, attach whatever components the prefab should have to the object and drag it into the asset view, as demonstrated here.
 
@@ -30,10 +30,9 @@ References:
 * https://unity3d.com/learn/tutorials/topics/interface-essentials/prefabs-concept-usage
 
 # The Network Identity Component.
-The Network Identity component is an essential component for working with Unity Networking (UNet).
+The Network Identity component is an essential component for working with Unity Networking ([UNet](https://docs.unity3d.com/Manual/UNet.html)).
 
-It ensures that the GameObject has a unique identity (called Network Instance Id) and is synced across clients and servers, 
-and as such most GameObject used in UnityStation will need a Network Identity component.
+It ensures that the GameObject has a unique identity (called the Network Instance Id) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
 
 The Network Identity component only has two properties: Server Only and Local Player Authority.
 
@@ -48,6 +47,7 @@ References:
 * https://docs.unity3d.com/Manual/class-NetworkIdentity.html
 * https://docs.unity3d.com/Manual/UNetConcepts.html
 * https://docs.unity3d.com/Manual/UNetAuthority.html
+* https://docs.unity3d.com/Manual/UNetUsingHLAPI.html
 
 # Items
 Items in unity station are composed of two primary components, the ItemAttributes and the CustomNetTransform component.
@@ -69,9 +69,29 @@ The Item Attributes component defines the basic characteristics of an item, and 
 ![Item attributes](https://i.imgur.com/4LseziQ.png)
 
 ## The Custom Net Transform Component.
-The Custom Net Transform component derives from `ManagedNetBehaviour` which in turn derives from `NetworkBehaviour`.
-`NetworkBehaviour` is a UNet component that in turn derives from `MonoBehaviour`.
+The Custom Net Transform component is a component that allows items to be moved in various ways, such as being pushed, appear and disappear.
 
+The Custom Net Transform component derives from `ManagedNetworkBehaviour` which in turn derives from `NetworkBehaviour`.
+`NetworkBehaviour` is a UNet component that in turn derives from `MonoBehaviour`, and as such it is intended to be used where MonoBehaviour would normally be used outside of a UNet context.
+
+The Managed Network Transform component also provides the `OnEnable()` and `OnDisable()` methods that add or remove the object instance to the custom UpdateManager.
+
+The component exposes the following fields:
+* Speed multiplier: Factor for flying/lerp'ing speed. Higher numbers mean objects travel faster.
+* Is Pushing: Enables the item to push other objects (?)
+* Predictive Pushing: Tells the server to try to predict where the item will be pushed (?)
+
+It also exposes the Network Channel and Network Send Interval variables
 
 References:
 * https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
+* https://docs.unity3d.com/ScriptReference/Networking.NetworkBehaviour.html
+
+# Pick up triggers.
+
+# The Custom Network Manager and caching.
+The custom network manager component, as the name implies, manages the network.
+
+This means that it handles connections, syncing player data and more importantly (with regards to items) it caches all prefabs that have attached Network Identity components at game start so that each item has the same Network Instance number across all clients.
+
+I does this by loading all prefabs in all **Resources** folders and then it stores the prefabs in the `SpawnPrefabs` list inherited from NetworkManager.
