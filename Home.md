@@ -69,6 +69,8 @@ The Item Attributes component defines the basic characteristics of an item, and 
 ![Item attributes](https://i.imgur.com/4LseziQ.png)
 
 ## The Custom Net Transform Component.
+The Custom Net Transform component derives from ManagedNetBehaviour which in turn derives from NetworkBehaviour.
+
 
 References:
 * https://docs.unity3d.com/Manual/class-NetworkBehaviour.html
