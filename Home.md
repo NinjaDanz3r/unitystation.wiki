@@ -40,7 +40,7 @@ Server Only means that the object is only spawned on the server.
 
 Local Player Authority gives authoritative network control to the player, which means leaving the responsibility for the GameObject to the client instead of the server.
 
-![Network Identity](https://i.imgur.com/NlquuXb.png)
+![Network Identity](https://i.imgur.com/gQvX5fm.png)
 
 References:
 * https://docs.unity3d.com/Manual/UNet.html
