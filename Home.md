@@ -34,7 +34,7 @@ The **Network Identity component** is an essential component for working with Un
 
 It ensures that the GameObject has a unique identity (called the Network Instance Id) and is synced across clients and servers, and as such most GameObject used in UnityStation will need a Network Identity component.
 
-The Network Identity component only has two properties: Server Only and Local Player Authority.
+The Network Identity component only has two toggleable properties: Server Only and Local Player Authority.
 
 Server Only means that the object is only spawned on the server.
 
