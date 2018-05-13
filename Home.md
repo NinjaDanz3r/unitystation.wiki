@@ -8,7 +8,7 @@ To create a prefab, create an empty GameObject in your scene, name the object, a
 
 ![Prefab](https://i.imgur.com/jRnlGTN.gif)
 
-You will see that the name of the object in your scene turns blue, indicating that the object is now a prefab.
+A prefab asset will be created in the asset viewer and the name of the object in your scene turns blue, indicating that the object is now a prefab.
 
 You can now either drag your prefab into the scene in order to instantiate more copies of it, or you can use the method `Instantiate(original, ...)` from a script, where original is a reference to the prefab you just created.
 
@@ -54,16 +54,18 @@ Items in unity station are composed of three primary components, the **ItemAttri
 
 ## The Item Attributes component.
 
-The Item Attributes component defines the basic characteristics of an item, and defines the following public fields:
+The Item Attributes component defines the basic characteristics of an item.
+
+The component exposes the following public fields:
 * Cloth: See UniCloth (?)
 * Clothing reference: (?)
 * In hand reference Left & Right: (?)
 * Item Description: A string describing the item.
 * Item Name: The name of the item.
-* Size: The size of the item, used when determining which sort slot the item can be slotted into (?)
+* Size: The size of the item.
 * Sprite Type: An enum describing what type of sprite the item uses. Possible values are Items, Clothing, and Guns. (?)
 * Type: An enum describing what type of item it is.
-* Network channel: Presumably derived from NetworkBehaviour(?).
+* Network channel: QoS channel to use for updates for this script, derived from Network Behaviour.
 * Network send interval: Attribute which is derived from NetworkBehaviour. Determines maximum update rate in seconds.
 
 ![Item attributes](https://i.imgur.com/4LseziQ.png)
@@ -90,7 +92,7 @@ References:
 * https://docs.unity3d.com/ScriptReference/Networking.NetworkBehaviour.html
 
 # Pick Up Trigger.
-The Pick Up Trigger component allows an item to be picked up. Contains some additional server-side functionality for predicting the success or failure of an attempt to grab the item (?).
+The **Pick Up Trigger** component allows an item to be picked up. Contains some additional server-side functionality for predicting the success or failure of an attempt to grab the item (?).
 
 # The Custom Network Manager and caching.
 The **custom network manager** component is a singleton component that manages the network.
@@ -107,7 +109,6 @@ This is for the people that just want to add a new item.
 
 Use the following asset workflow:
 1. Create your GameObject and name it. 
-2. Add the **Network Identity**, **Custom Net Transform**, **Item Attributes** and **Pick Up Trigger** components to it.
+2. Add the **Network Identity**, **Custom Net Transform**, **Item Attributes** and **Pick Up Trigger** components to it. You may add other components your item needs as necessary.
 3. Edit the fields to suit your needs.
-4. (?)
-5. Profit!
+4. Add your prefab to suitable directory under `../Prefabs/Items/[ Item Type ]/Resources`.
